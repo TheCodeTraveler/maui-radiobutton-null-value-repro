@@ -1,0 +1,42 @@
+diff --git a/src/Controls/src/Core/RadioButton/RadioButtonGroupController.cs b/src/Controls/src/Core/RadioButton/RadioButtonGroupController.cs
+index 443d4e14..5fdcc18b 100644
+--- a/src/Controls/src/Core/RadioButton/RadioButtonGroupController.cs
++++ b/src/Controls/src/Core/RadioButton/RadioButtonGroupController.cs
+@@ -165,7 +165,8 @@ namespace Microsoft.Maui.Controls
+ 					else
+ 					{
+ 						// Setting null - uncheck the selected radio button in the group
+-						if (radioButton.IsChecked)
++						// A checked button whose own Value is null is the selection
++						if (radioButton.IsChecked && radioButton.Value is not null)
+ 						{
+ 							radioButton.SetValue(RadioButton.IsCheckedProperty, false, specificity: SetterSpecificity.FromHandler);
+ 						}
+diff --git a/src/Controls/tests/Core.UnitTests/RadioButtonTests.cs b/src/Controls/tests/Core.UnitTests/RadioButtonTests.cs
+index a3ba8711..5db3eb75 100644
+--- a/src/Controls/tests/Core.UnitTests/RadioButtonTests.cs
++++ b/src/Controls/tests/Core.UnitTests/RadioButtonTests.cs
+@@ -491,5 +491,23 @@ namespace Microsoft.Maui.Controls.Core.UnitTests
+ 			Assert.True(radioButton2.IsChecked);
+ 			Assert.Equal("opt2", layout.GetValue(RadioButtonGroup.SelectedValueProperty));
+ 		}
++
++		[Fact]
++		public void RadioButtonWithNullValueStaysCheckedWhenSelectedAfterAnother()
++		{
++			var layout = new VerticalStackLayout();
++			layout.SetValue(RadioButtonGroup.GroupNameProperty, "answer");
++			var yes = new RadioButton { Value = "yes" };
++			var dontKnow = new RadioButton { Value = null };
++			layout.Add(yes);
++			layout.Add(dontKnow);
++
++			yes.IsChecked = true;
++			dontKnow.IsChecked = true;
++
++			Assert.False(yes.IsChecked);
++			Assert.True(dontKnow.IsChecked);
++			Assert.Null(layout.GetValue(RadioButtonGroup.SelectedValueProperty));
++		}
+ 	}
+ }
