@@ -27,7 +27,7 @@ Run one scenario with `dotnet run -c Release -- bug`. The scenarios are `bug`, `
 - A typical case is an "I don't know" option with `Value="{x:Null}"`, or a button without a `Value` in a group whose other buttons have one.
 - `control` is the same code with `Value="unknown"`.
 - `workaround`: give the button a value that isn't `null`, and let the view model turn it into `null`.
-- The tap: the app sets `IRadioButton.IsChecked`, as the platform handlers do.
+- The tap: the app sets `IRadioButton.IsChecked`, as the Android and Windows handlers do.
 - The page is loaded with `LoadFromXaml`, which stands in for `InitializeComponent()`. We also ran it as compiled XAML (`XamlC` and `SourceGen`) on 11.0.20, with the same result.
 
 ## Versions
@@ -63,8 +63,8 @@ Leave a checked button alone when its own `Value` is `null`:
  						}
 ```
 
-Tested by building .NET MAUI with [`proposed-fix.patch`](proposed-fix.patch), which also adds unit tests:
+Tested by building .NET MAUI with [`proposed-fix.patch`](proposed-fix.patch), which also adds a unit test:
 
 - With the change, every wrong result above becomes the expected one.
-- The new unit tests fail without the change. With it, all of `Controls.Core.UnitTests` passes: 6,837 tests on 11.0.20 and 10,005 on `main` (c508a27).
+- The new unit test fails without the change. With it, all of `Controls.Core.UnitTests` passes: 6,837 tests on 11.0.20 and 10,005 on `main` (c508a27).
 - It was not run on a device.
