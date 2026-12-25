@@ -11,12 +11,12 @@ return ScenarioRunner.Run(args,
 [
 	new("bug", ShowsBug: isRegressedVersion,
 	[
-		new("Bound SelectedValue: \"Yes\" is selected, the user taps \"I don't know\"", "\"I don't know\" checked True, view model null", () => PickDontKnow("{x:Null}")),
-		new("C#: check \"yes\", then the button whose Value is null", "\"yes\" checked False, second button checked True", () => CheckInCode(null)),
+		new("XAML page: \"Yes\" is selected, the user taps \"I don't know\"", "\"I don't know\" checked True, view model null", () => PickDontKnow("{x:Null}"), "\"I don't know\" checked False, view model null"),
+		new("C#: check \"yes\", then the button whose Value is null", "\"yes\" checked False, second button checked True", () => CheckInCode(null), "\"yes\" checked False, second button checked False"),
 	]),
 	new("control", ShowsBug: false,
 	[
-		new("Bound SelectedValue, the same button with Value=\"unknown\"", "\"I don't know\" checked True, view model unknown", () => PickDontKnow("unknown")),
+		new("XAML page: the same button with Value=\"unknown\"", "\"I don't know\" checked True, view model unknown", () => PickDontKnow("unknown")),
 		new("C#: the second button's Value is \"unknown\"", "\"yes\" checked False, second button checked True", () => CheckInCode("unknown")),
 	]),
 	new("workaround", ShowsBug: false,
