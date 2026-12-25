@@ -2,7 +2,7 @@
 
 Regression in .NET MAUI: a `RadioButton` whose `Value` is `null` unchecks itself when it is selected after another button of its group. It works up to 9.0.111 and fails in 10.0.11 and later.
 
-Issue: not filed yet
+Issue: https://github.com/dotnet/maui/issues/42443
 
 ## Run it
 
