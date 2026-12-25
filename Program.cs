@@ -12,12 +12,12 @@ return ScenarioRunner.Run(args,
 	new("bug", ShowsBug: isRegressedVersion,
 	[
 		new("XAML page: \"Yes\" is selected, the user taps \"I don't know\"", "\"I don't know\" checked True, view model null", () => PickDontKnow("{x:Null}"), "\"I don't know\" checked False, view model null"),
-		new("C#: check \"yes\", then the button whose Value is null", "\"yes\" checked False, second button checked True", () => CheckInCode(null), "\"yes\" checked False, second button checked False"),
+		new("C#: check \"yes\", then a button without a Value", "\"yes\" checked False, second button checked True", () => CheckInCode(new RadioButton()), "\"yes\" checked False, second button checked False"),
 	]),
 	new("control", ShowsBug: false,
 	[
 		new("XAML page: the same button with Value=\"unknown\"", "\"I don't know\" checked True, view model unknown", () => PickDontKnow("unknown")),
-		new("C#: the second button's Value is \"unknown\"", "\"yes\" checked False, second button checked True", () => CheckInCode("unknown")),
+		new("C#: the second button's Value is \"unknown\"", "\"yes\" checked False, second button checked True", () => CheckInCode(new RadioButton { Value = "unknown" })),
 	]),
 	new("workaround", ShowsBug: false,
 	[
@@ -41,12 +41,11 @@ static string PickDontKnowWithPlaceholder()
 	return $"\"I don't know\" checked {dontKnow.IsChecked}, view model {survey.Answer ?? "null"}";
 }
 
-static string CheckInCode(string? secondValue)
+static string CheckInCode(RadioButton second)
 {
 	var layout = new VerticalStackLayout();
 	RadioButtonGroup.SetGroupName(layout, "answer");
 	var yes = new RadioButton { Value = "yes" };
-	var second = new RadioButton { Value = secondValue };
 	layout.Add(yes);
 	layout.Add(second);
 	yes.IsChecked = true;
